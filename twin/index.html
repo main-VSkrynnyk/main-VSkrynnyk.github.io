@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Ask Volodymyr's AI twin"><meta property="og:description" content="Don't read my CV — just ask. Business Analyst & AI Integrator."><meta property="og:image" content="https://invo0ker.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<title>Ask Volodymyr — AI twin of a Business Analyst & AI Integrator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--ink:#121212;--mute:#8a877f;--line:#e4e1d8;--a1:#ff6a3d;--a2:#ff3d8b;--a3:#7a5cff;--a4:#2bb8ff;--d:'Archivo',sans-serif;--m:'Martian Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--d);overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--a3);color:#fff}
+/* aura background */
+.aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.6;transition:opacity 1s}
+.aura i{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate;will-change:transform}
+.aura i:nth-child(1){width:46vw;height:46vw;left:18%;top:8%;background:radial-gradient(closest-side,var(--a1),transparent)}
+.aura i:nth-child(2){width:40vw;height:40vw;left:44%;top:22%;background:radial-gradient(closest-side,var(--a2),transparent);animation-duration:27s;animation-delay:-6s}
+.aura i:nth-child(3){width:50vw;height:50vw;left:30%;top:38%;background:radial-gradient(closest-side,var(--a3),transparent);animation-duration:31s;animation-delay:-11s}
+.aura i:nth-child(4){width:34vw;height:34vw;left:58%;top:50%;background:radial-gradient(closest-side,var(--a4),transparent);animation-duration:25s;animation-delay:-3s}
+@keyframes drift{to{transform:translate(8vw,-6vh) scale(1.15)}}
+body.chat .aura{opacity:.22}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,32px);font:300 11px var(--m);letter-spacing:.04em;text-transform:uppercase}
+.bar .who{display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(-10px);transition:.6s}
+body.chat .bar .who{opacity:1;transform:none}
+body.chat .bar{background:linear-gradient(var(--bg) 55%,transparent)}
+.mini-orb{width:30px;height:30px}
+.status{display:flex;align-items:center;gap:8px}
+.status .back{margin-right:14px;padding:6px 12px;border:1px solid rgba(18,18,18,.15);border-radius:99px;background:rgba(255,255,255,.8);text-decoration:none;color:inherit}.status .back:hover{background:var(--ink);color:#fff}
+.status i{width:7px;height:7px;border-radius:50%;background:#1fc46b;box-shadow:0 0 0 3px rgba(31,196,107,.2)}
+/* orb */
+.orb{position:relative;border-radius:50%;overflow:hidden;background:#fff;transform:translateZ(0);box-shadow:0 22px 60px -18px rgba(122,92,255,.55),0 10px 30px -14px rgba(255,61,139,.45)}
+.orb:before,.orb:after{content:'';position:absolute;border-radius:50%}
+.orb:before{inset:-30%;background:conic-gradient(from var(--r,0deg),var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));animation:spin 9s linear infinite}
+.orb:after{inset:0;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95),rgba(255,255,255,.4) 30%,rgba(255,255,255,0) 58%),radial-gradient(circle at 72% 78%,rgba(18,18,18,.18),rgba(18,18,18,0) 55%),radial-gradient(circle,rgba(255,255,255,0) 62%,rgba(255,255,255,.35))}
+.orb .core{position:absolute;inset:18%;z-index:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.9),rgba(255,255,255,0) 65%);animation:breathe 4s ease-in-out infinite}
+.mini-orb,.msg.a .orb{box-shadow:0 4px 12px -4px rgba(122,92,255,.5)}
+@property --r{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--r:360deg}}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.7}}
+body.think .orb:before{animation-duration:1.4s}
+body.think .orb .core{animation-duration:.8s}
+body.talk .orb{animation:talk .35s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scale(1.06)}}
+/* landing */
+.land{position:relative;z-index:5;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 40px;transition:opacity .5s,transform .6s}
+body.chat .land{display:none}
+.land .orb{width:clamp(150px,22vw,230px);height:clamp(150px,22vw,230px);margin-bottom:38px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.eyebrow{font:300 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#55524b;margin-bottom:18px}
+h1{font:800 clamp(40px,6.4vw,96px)/.92 var(--d);font-stretch:125%;letter-spacing:-.04em;max-width:1100px}
+h1 .soft{font-weight:300;font-stretch:62%;font-style:italic;word-spacing:.18em;padding-right:.12em}
+.sub{max-width:520px;margin:22px auto 0;color:#4a4740;font-size:17px}
+/* composer */
+.composer{position:relative;z-index:10;width:min(680px,100%);margin:34px auto 0;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border:1px solid rgba(18,18,18,.08);border-radius:22px;padding:8px 8px 8px 22px;box-shadow:0 20px 60px -20px rgba(60,30,90,.35)}
+.composer input{flex:1;border:0;background:none;outline:0;font-size:16px;padding:12px 0}
+.composer button{width:46px;height:46px;border-radius:15px;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:18px;transition:transform .2s}
+.composer button:hover{transform:scale(1.07) rotate(-8deg)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;max-width:720px}
+.chip{border:1px solid rgba(18,18,18,.12);background:rgba(255,255,255,.75);border-radius:99px;padding:8px 15px;font-size:14px;cursor:pointer;transition:all .25s}
+.chip:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.chip.used{opacity:.45}
+/* chat */
+.chatwrap{position:relative;z-index:5;max-width:780px;margin:0 auto;padding:100px 20px 220px;display:none}
+body.chat .chatwrap{display:block}
+.msg{margin:30px 0;animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.msg.u{display:flex;justify-content:flex-end}
+.msg.u span{background:var(--ink);color:#fff;border-radius:20px 20px 4px 20px;padding:12px 18px;max-width:80%}
+.msg.a{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.msg.a .orb{width:34px;height:34px;margin-top:2px}
+.txt{font-size:18px;line-height:1.55}
+.txt b{font-weight:700}
+.txt .hl{background:linear-gradient(transparent 60%,rgba(255,106,61,.35) 60%)}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:bk .8s steps(1) infinite}
+@keyframes bk{50%{opacity:0}}
+.thinking{display:flex;gap:6px;align-items:center;font:300 12px var(--m);color:var(--mute);height:34px}
+.thinking i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:jmp 1s infinite}
+.thinking i:nth-child(2){animation-delay:.15s}.thinking i:nth-child(3){animation-delay:.3s}
+@keyframes jmp{40%{transform:translateY(-6px);opacity:.4}}
+/* rich blocks */
+.rich{margin-top:18px;animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+.card{background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:22px;padding:22px}
+.profile{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ava{width:84px;height:84px;border-radius:24px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 30px var(--d);font-stretch:125%;position:relative;overflow:hidden}
+.ava:after{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));opacity:.55;mix-blend-mode:screen}
+.profile h3{font:800 26px/1 var(--d);font-stretch:115%;letter-spacing:-.02em}
+.kv{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font:300 12px var(--m);color:#55524b}
+.tl{display:grid;gap:12px}
+.job{display:grid;grid-template-columns:110px 1fr;gap:18px}
+.job .y{font:300 12px var(--m);color:var(--mute);padding-top:6px}
+.job h4{font:800 24px/1 var(--d);font-stretch:118%;letter-spacing:-.02em}
+.job .r{font-size:14px;color:#66635b;margin:6px 0 10px}
+.job ul{padding-left:18px;color:#3a3832;font-size:15px}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;margin-right:-20px}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:#d8d4ca;border-radius:9px}
+.pj{flex:0 0 240px;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pj:hover{transform:translateY(-6px) rotate(-1deg)}
+.pj .cv{height:130px;position:relative;display:grid;place-items:center;font:800 44px var(--d);font-stretch:125%;color:#fff;letter-spacing:-.04em}
+.pj .bd{padding:14px 16px 16px}
+.pj b{font:700 17px/1.2 var(--d);display:block}
+.pj small{color:#6c695f;font-size:13px;display:block;margin-top:4px}
+.pj .t{display:inline-block;margin-top:10px;font:300 10px var(--m);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+.grp{margin-bottom:14px}.grp:last-child{margin:0}
+.grp .l{font:300 11px var(--m);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:14px;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.why b{font:800 40px/1 var(--d);font-stretch:125%;background:linear-gradient(120deg,var(--a1),var(--a3));-webkit-background-clip:text;color:transparent}
+.why h5{font:700 16px/1.25 var(--d);margin:10px 0 6px}
+.why p{font-size:14px;color:#5a574f}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns a,.btns button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:14px;padding:13px 18px;font-weight:600;border:1px solid var(--ink);cursor:pointer;background:#fff;transition:transform .2s}
+.btns a:first-child{background:var(--ink);color:#fff}
+.btns a:hover,.btns button:hover{transform:translateY(-3px)}
+.langs{display:grid;gap:10px}
+.lg{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center;font-size:15px}
+.lg .b{height:8px;border-radius:9px;background:#ece9e1;overflow:hidden}
+.lg .b i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.lg small{font:300 11px var(--m);color:var(--mute);text-align:right}
+.steps{display:grid;gap:8px;counter-reset:s}
+.steps div{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.steps div:before{counter-increment:s;content:counter(s,decimal-leading-zero);font:300 12px var(--m);width:42px;height:42px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.steps b{display:block;font-weight:700}
+.steps span{font-size:14px;color:#5a574f}
+.followups{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* dock composer */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:20px;background:linear-gradient(transparent,var(--bg) 45%);display:none}
+body.chat .dock{display:block}
+.dock .composer{margin:0 auto}
+.dock .chips{margin:12px auto 0}
+/* side memory */
+.mem{position:fixed;left:clamp(16px,3vw,32px);top:50%;transform:translateY(-50%);z-index:12;font:300 11px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:none}
+body.chat .mem{display:block}
+.mem b{display:block;color:var(--ink);font-weight:400;margin-bottom:10px}
+.mem div{display:flex;align-items:center;gap:8px;margin:7px 0;transition:color .3s}
+.mem div i{width:10px;height:10px;border-radius:3px;border:1px solid var(--mute);transition:all .3s}
+.mem div.on{color:var(--ink)}.mem div.on i{background:var(--ink);border-color:var(--ink)}
+.mem .ctx{margin-top:16px;width:120px;height:3px;background:var(--line);border-radius:9px;overflow:hidden}.mem .ctx i{display:block;height:100%;width:0;background:var(--ink);transition:width .6s}
+@media (max-width:1100px){.mem{display:none!important}}
+@media (max-width:640px){.why{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:4px}.lg{grid-template-columns:90px 1fr}.lg small{display:none}.txt{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aura"><i></i><i></i><i></i><i></i></div><div class="grain"></div>
+
+<div class="bar">
+  <div class="who"><div class="orb mini-orb"><div class="core"></div></div><span>Volodymyr · AI twin</span></div>
+  <div class="status"><a class="back" href="../">← Full CV</a><i></i>Online · replies instantly</div>
+</div>
+
+<section class="land" id="land">
+  <div class="orb"><div class="core"></div></div>
+  <div class="eyebrow">Volodymyr Skrynnyk — Business Analyst &amp; AI Integrator</div>
+  <h1>Don't read my CV.<br><span class="soft">Just ask</span> my AI twin.</h1>
+  <p class="sub">I build AI agents and automations for a living — so my portfolio is one too. Ask anything about my work.</p>
+  <form class="composer" data-c><input placeholder="Ask about my experience, projects, stack…" aria-label="Ask a question"><button aria-label="Send">↑</button></form>
+  <div class="chips" data-chips></div>
+</section>
+
+<aside class="mem"><b>Memory · unlocked</b><div data-m="who"><i></i>Who</div><div data-m="exp"><i></i>Experience</div><div data-m="proj"><i></i>Projects</div><div data-m="stack"><i></i>Stack</div><div data-m="how"><i></i>Process</div><div data-m="why"><i></i>Why me</div><div data-m="lang"><i></i>Languages</div><div data-m="contact"><i></i>Contact</div><div class="ctx"><i id="ctx"></i></div></aside>
+
+<main class="chatwrap" id="chat"></main>
+<div class="dock"><form class="composer" data-c><input placeholder="Ask a follow-up…" aria-label="Ask a question"><button aria-label="Send">↑</button></form><div class="chips" data-chips></div></div>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const chat=document.getElementById('chat');
+const CH={who:'Who are you?',exp:'Where have you worked?',proj:'What have you built?',stack:'What tools do you use?',how:'How do you work with clients?',why:'Why should I hire you?',lang:'Which languages do you speak?',contact:'How can I reach you?'};
+const KW={
+ who:/who|about|yourself|introduce|кто|о себе|хто|про себе|kim|siebie|hello|hi\b|привет/i,
+ exp:/work(ed)?|experience|job|career|company|timewise|rocketup|опыт|работ|досвід|doświadcz|praca/i,
+ proj:/project|built|build|portfolio|case|made|bot|agent|проект|сделал|кейс|zrobi|projekt/i,
+ stack:/tool|stack|tech|n8n|llm|claude|gpt|skill|инструмент|стек|навык|narzęd|umiej/i,
+ how:/process|how do you|approach|method|client|процесс|как ты работаешь|підхід|jak pracujesz/i,
+ why:/hire|why|value|strength|почему|нанять|чому|dlaczego|zatrudni/i,
+ lang:/language|speak|english|polish|язык|мова|język|polski/i,
+ contact:/contact|reach|email|mail|telegram|call|talk|связ|контакт|написать|kontakt/i};
+const A={
+ who:{t:"Hi! I'm Volodymyr — a <b>Business Analyst who builds AI</b>. I sit between business and tech: I listen to how a team really works, map the process, and then build the parts a machine should do — <span class='hl'>AI agents, Telegram bots and n8n workflows</span>.",
+  r:()=>`<div class="card profile"><div class="ava">VS</div><div><h3>Volodymyr Skrynnyk</h3><div class="kv"><span>● Open to work</span><span>📍 Poland</span><span>🎓 University of Łódź</span><span>BA × AI Integration</span></div></div></div>`,f:['exp','proj','why']},
+ exp:{t:"Two companies, one pattern: <b>turn messy requirements into working automation</b>. Here's the log:",
+  r:()=>`<div class="card tl"><div class="job"><div class="y">2025 → now</div><div><h4>TimeWise</h4><div class="r">Business Analyst / AI Integration Specialist · productivity &amp; analytics platform</div><ul><li>BRDs, user stories, acceptance criteria, process flows</li><li>AI / no-code workflows in n8n &amp; OpenClaw</li><li>YouTrack integration that automates analytics data export</li><li>Telegram bots &amp; AI agents: prompts, context, hand-offs</li></ul></div></div><div class="job" style="border-top:1px solid var(--line);padding-top:14px"><div class="y">2024 → 2025</div><div><h4>RocketUp</h4><div class="r">Business Analyst / AI Automation &amp; Integration · games, web, crypto</div><ul><li>Client discovery and process mapping</li><li>AI-assisted websites, landing pages and prototypes</li><li>Integrations via APIs, webhooks and n8n</li><li>Evaluating models &amp; tools for real business cases</li></ul></div></div></div>`,f:['proj','how','stack']},
+ proj:{t:"A few things I've shipped. <b>Swipe the cards →</b>",
+  r:()=>`<div class="rail">${[['Crypto Council','7 AI models debate, a judge model decides','multi-agent','#ff6a3d,#ff3d8b','7×'],['Voice → Calendar','Say it, it lands in your calendar','whisper · bot','#7a5cff,#2bb8ff','◉))'],['AI Trainer','Telegram coach with plans & check-ins','telegram · llm','#1fc46b,#2bb8ff','↗'],['YouTrack Export','Automated data export for analytics','n8n · api','#121212,#7a5cff','⇄'],['Events Digest','Local events → a daily curated digest','bot · scraping','#ffb13d,#ff6a3d','✦'],['ETravel Globe','Travel platform on an interactive 3D globe','web · 3d','#2bb8ff,#1fc46b','◍'],['Water Utility','Public website + admin panel for a municipality','web · cms','#2bb8ff,#121212','≈'],['Marketing Agent','Writes & schedules posts automatically','n8n · llm','#ff3d8b,#7a5cff','✎']].map(p=>`<div class="pj"><div class="cv" style="background:linear-gradient(135deg,${p[3]})">${p[4]}</div><div class="bd"><b>${p[0]}</b><small>${p[1]}</small><span class="t">${p[2]}</span></div></div>`).join('')}</div>`,f:['stack','why','contact']},
+ stack:{t:"My toolbox. I pick tools for the business case, not the other way round:",
+  r:()=>{let d=0;const g=(l,a)=>`<div class="grp"><div class="l">${l}</div><div class="tags">${a.map(x=>`<span style="animation-delay:${(d++)*35}ms">${x}</span>`).join('')}</div></div>`;return`<div class="card">${g('Automation',['n8n','OpenClaw','Zapier','Webhooks','REST APIs','Telegram Bot API'])}${g('Models',['Claude','ChatGPT','Gemini','DeepSeek','Codex','Hermes'])}${g('Analysis',['BRD & User Stories','BPMN / UML','SQL','UAT','Agile / Scrum','YouTrack'])}${g('Creative AI',['Higgsfield','AI-assisted web'])}</div>`},f:['how','proj','lang']},
+ how:{t:"Simple, transparent, and <b>you see a working result fast</b>:",
+  r:()=>`<div class="steps"><div><p><b>Discovery call</b><span>We walk through how the process runs today and where it hurts.</span></p></div><div><p><b>Map &amp; spec</b><span>BPMN map + clear requirements, so nothing gets lost.</span></p></div><div><p><b>Build &amp; test</b><span>Agents, bots, workflows — tested on your real data.</span></p></div><div><p><b>Launch &amp; support</b><span>Hand-off, docs, and I stay around for fixes.</span></p></div></div>`,f:['why','contact']},
+ why:{t:"Three honest reasons:",
+  r:()=>`<div class="why"><div><b>01</b><h5>I speak both languages</h5><p>Business and engineering. Requirements don't get lost in translation.</p></div><div><b>02</b><h5>I ship, not just write docs</h5><p>I build the agent or the workflow myself — fast prototypes, real results.</p></div><div><b>03</b><h5>AI-native</h5><p>Six LLMs in daily use — I know which one fits which task.</p></div></div>`,f:['contact','proj']},
+ lang:{t:"Four languages — handy for teams across Europe:",
+  r:()=>`<div class="card langs">${[['Ukrainian',100,'native'],['Russian',95,'C2'],['English',78,'B2+ / C1'],['Polish',22,'learning']].map(l=>`<div class="lg"><span>${l[0]}</span><div class="b"><i data-w="${l[1]}"></i></div><small>${l[2]}</small></div>`).join('')}</div>`,f:['contact','who']},
+ contact:{t:"Let's talk! The fastest way is Telegram — <span class='hl'>I usually reply within a day</span>.",
+  r:()=>`<div class="btns"><a href="https://t.me/v_taviss" target="_blank" rel="noopener">Telegram @v_taviss ↗</a><a href="mailto:vtavisss@gmail.com">vtavisss@gmail.com</a><a href="../files/Volodymyr_Skrynnyk_CV_AI_Integration.pdf" target="_blank" rel="noopener">↓ CV (PDF)</a><button type="button" onclick="navigator.clipboard.writeText('vtavisss@gmail.com');this.textContent='Copied ✓'">Copy email</button></div>`,f:['why','proj']},
+ none:{t:"I'm a scripted twin — <b>no paid API behind me</b>, so I only know Volodymyr's work 😉 Try one of these:",r:()=>'',f:['who','proj','exp','contact']}
+};
+const seen=new Set();
+function chipsHTML(keys){return keys.map(k=>`<button type="button" class="chip${seen.has(k)?' used':''}" data-k="${k}">${CH[k]}</button>`).join('')}
+function setChips(keys){document.querySelectorAll('[data-chips]').forEach(c=>c.innerHTML=chipsHTML(keys))}
+setChips(['who','exp','proj','stack','why','contact']);
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+let busy=false;
+async function ask(q,key){
+  if(busy)return;busy=true;
+  if(!key){key=Object.keys(KW).find(k=>KW[k].test(q))||'none'}
+  document.body.classList.add('chat');
+  const u=document.createElement('div');u.className='msg u';u.innerHTML='<span></span>';u.firstChild.textContent=q;chat.appendChild(u);
+  const a=document.createElement('div');a.className='msg a';a.innerHTML='<div class="orb"><div class="core"></div></div><div><div class="thinking"><i></i><i></i><i></i><span>&nbsp;thinking</span></div></div>';chat.appendChild(a);
+  scrollDown();document.body.classList.add('think');await sleep(700+Math.random()*500);document.body.classList.remove('think');
+  const box=a.lastChild;box.innerHTML='<div class="txt"></div>';const tx=box.firstChild;
+  // stream words, keeping HTML tags intact
+  const parts=A[key].t.match(/<[^>]+>|[^<\s]+\s*|\s+/g);let html='';document.body.classList.add('talk');
+  for(const p of parts){html+=p;if(p[0]!=='<'){tx.innerHTML=html+'<span class="caret"></span>';await sleep(28+Math.random()*30)}}
+  tx.innerHTML=html;document.body.classList.remove('talk');
+  const r=A[key].r();if(r){const d=document.createElement('div');d.className='rich';d.innerHTML=r;box.appendChild(d);setTimeout(()=>d.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'),80)}
+  if(key!=='none'){seen.add(key);const m=document.querySelector(`[data-m="${key}"]`);m&&m.classList.add('on');document.getElementById('ctx').style.width=(seen.size/8*100)+'%'}
+  const next=A[key].f.filter(k=>!seen.has(k)).concat(Object.keys(CH).filter(k=>!seen.has(k))).filter((v,i,s)=>s.indexOf(v)===i).slice(0,4);
+  setChips(next.length?next:['contact']);
+  scrollDown();busy=false;
+}
+function scrollDown(){requestAnimationFrame(()=>scrollTo({top:document.body.scrollHeight,behavior:RM?'auto':'smooth'}))}
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)ask(CH[c.dataset.k],c.dataset.k)});
+document.querySelectorAll('[data-c]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const i=f.querySelector('input'),q=i.value.trim();if(!q)return;i.value='';ask(q)}));
+// typewriter placeholder on landing
+const ph=['What have you built with AI?','Where have you worked?','Why should I hire you?','Do you know n8n?'];let pi=0;const inp=document.querySelector('.land input');
+(async function cyc(){if(RM)return;while(!document.body.classList.contains('chat')){const s=ph[pi++%ph.length];for(let i=0;i<=s.length;i++){inp.placeholder=s.slice(0,i)+'▍';await sleep(45)}await sleep(1600);for(let i=s.length;i>=0;i--){inp.placeholder=s.slice(0,i)+'▍';await sleep(18)}}})();
+</script>
+</body>
+</html>

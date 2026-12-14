@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Volodymyr Skrynnyk — Business Analyst & AI Integrator in Poland. AI agents, n8n workflows, Telegram bots, process mapping.">
+<meta property="og:type" content="website"><meta property="og:title" content="Volodymyr Skrynnyk — Business Analyst & AI Integrator"><meta property="og:description" content="I map how your business thinks — then teach machines to do the repetitive part."><meta property="og:image" content="https://invo0ker.github.io/og.png"><meta property="og:url" content="https://invo0ker.github.io/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2b3bf5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232b3bf5%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2232%22 text-anchor=%22middle%22 fill=%22%23eceae3%22%3EVS%3C/text%3E%3C/svg%3E">
+<title>Volodymyr Skrynnyk — Thinking, automated.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--red:#2b3bf5;--red2:#1f2cc9;--cream:#eceae3;--ink:#0c0e18;--mute:#6c6f7d;--s:'Instrument Serif',Georgia,serif;--g:'Hanken Grotesk',sans-serif;--m:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 var(--g);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ink);color:var(--cream)}
+.pad{padding-inline:clamp(18px,4vw,56px)}
+.lbl{font:12px var(--m);letter-spacing:.08em;text-transform:uppercase}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--cream);mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+.cur span{position:absolute;inset:0;display:grid;place-items:center;font:12px var(--m);color:#000;opacity:0;transition:opacity .2s;text-transform:uppercase}
+.cur.big span{opacity:1}
+@media (hover:none){.cur{display:none}}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,56px);color:var(--cream);mix-blend-mode:difference;font:13px var(--m);text-transform:uppercase;letter-spacing:.06em}
+nav .c{display:flex;gap:26px}
+nav b{font:400 22px var(--s);text-transform:none;letter-spacing:0}
+/* hero */
+.hero{position:relative;height:100svh;min-height:660px;background:var(--red);color:var(--cream);overflow:hidden}
+#brain{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(72vw,110vh);height:min(64vh,50vw)}
+.hero .tl{position:absolute;left:clamp(18px,4vw,56px);top:clamp(88px,13vh,130px);z-index:2}
+.hero .br{position:absolute;right:clamp(18px,4vw,56px);bottom:clamp(28px,6vh,60px);text-align:right;z-index:2}
+.hero h1,.hero .name{font:400 clamp(54px,8.2vw,138px)/.88 var(--s);letter-spacing:-.025em}
+.hero h1 em,.hero .name em{font-style:italic}
+.hero .note{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(28px,6vh,60px);max-width:330px;z-index:2;font-size:15px;line-height:1.5}
+.hero .note .lbl{display:block;margin-bottom:10px;opacity:.75}
+.hero .tr{position:absolute;right:clamp(18px,4vw,56px);top:clamp(92px,14vh,136px);z-index:2;text-align:right;opacity:.85}
+.mask{display:block;overflow:hidden}.mask>span{display:block;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ready .mask>span{transform:none}
+/* halftone dividers */
+.ht{height:90px;background-image:radial-gradient(circle,var(--red) 38%,transparent 40%);background-size:12px 12px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.ht.up{-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.ht.ink{background-image:radial-gradient(circle,var(--ink) 38%,transparent 40%)}
+/* marquee */
+.mq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:22px 0}
+.mq div{display:inline-block;font:italic 400 clamp(30px,3.6vw,52px)/1 var(--s);animation:mq 36s linear infinite}
+.mq span{margin:0 26px}.mq i{color:var(--red);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* premise */
+section{position:relative}
+.premise{padding-block:clamp(90px,14vh,150px)}
+.head{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid currentColor;padding-top:14px;margin-bottom:clamp(40px,7vh,80px)}
+.head h2{font:400 clamp(26px,2.6vw,36px) var(--s)}
+.premise p.big{font:400 clamp(34px,4.6vw,72px)/1.06 var(--s);letter-spacing:-.015em;max-width:1250px;text-indent:clamp(60px,12vw,220px)}
+.premise p.big em{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(60px,10vh,110px);border-top:1.5px solid var(--ink)}
+.stats div{padding:22px 20px 0 0;border-right:1px solid rgba(12,14,24,.15);padding-left:20px}
+.stats div:first-child{padding-left:0}.stats div:last-child{border:0}
+.stats b{display:block;font:400 clamp(64px,7.5vw,120px)/.9 var(--s);color:var(--red)}
+.stats span{font-size:15px;color:var(--mute)}
+/* experience */
+.exp{background:var(--ink);color:var(--cream);padding-block:clamp(90px,14vh,150px)}
+.job{display:grid;grid-template-columns:120px 1.1fr 1fr;gap:clamp(20px,4vw,60px);padding:46px 0;border-top:1px solid rgba(236,234,227,.18);position:relative;transition:color .4s}
+.job:before{content:'';position:absolute;inset:0 calc(-1*clamp(18px,4vw,56px));background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:0}
+.job:hover:before{transform:none}
+.job>*{position:relative;z-index:1}
+.job .rn{font:italic 400 64px/1 var(--s);color:var(--red);transition:color .4s}
+.job:hover .rn{color:var(--cream)}
+.job h3{font:400 clamp(44px,4.6vw,76px)/.95 var(--s)}
+.job .role{font:13px var(--m);text-transform:uppercase;letter-spacing:.06em;margin-top:14px;opacity:.7}
+.job .yr{font:italic 400 24px var(--s);margin-top:10px}
+.job ul{list-style:none;display:grid;gap:12px;font-size:16px;align-self:center}
+.job li{padding-left:26px;position:relative}
+.job li:before{content:'';position:absolute;left:0;top:.62em;width:12px;height:12px;background-image:radial-gradient(circle,currentColor 40%,transparent 44%);background-size:4px 4px}
+/* works */
+.works{padding-block:clamp(90px,14vh,150px)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.w{grid-column:span 3;background:#e1dfd6;border-radius:4px;overflow:hidden;cursor:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.w.l{grid-column:span 6}
+.w:hover{transform:translateY(-6px)}
+.w canvas{display:block;width:100%;aspect-ratio:4/3;background:#e1dfd6}
+.w.l canvas{aspect-ratio:16/9.5}
+.w .bd{padding:16px 18px 20px;border-top:1.5px solid var(--ink)}
+.w h4{font:400 30px/1 var(--s)}
+.w p{font-size:14px;color:var(--mute);margin-top:6px}
+.w .t{font:11px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-top:10px;display:block}
+/* live previews */
+.w:not(.l) .pv{font-size:10.5px;gap:4px;padding:8px 9px}
+.w .cv{position:relative}
+.pv{position:absolute;inset:0;background:var(--ink);color:var(--cream);opacity:0;transform:scale(1.03);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);padding:10px 11px;font:11.5px/1.35 var(--g);overflow:hidden;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.w:hover .pv,.w.on .pv{opacity:1;transform:none}
+.pv .s{opacity:0;transform:translateY(7px)}
+.w:hover .pv .s,.w.on .pv .s{animation:pin .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*.32s + .15s)}
+@keyframes pin{to{opacity:1;transform:none}}
+.pv .tb{display:flex;align-items:center;gap:7px;font:10px var(--m);letter-spacing:.04em;text-transform:uppercase;opacity:.75;border-bottom:1px solid rgba(236,234,227,.14);padding-bottom:6px;margin-bottom:2px}
+.pv .tb i{width:16px;height:16px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-size:9px;color:#fff}
+.pv .tb u{margin-left:auto;text-decoration:none;color:#7dffa8}
+.pv .b{max-width:84%;padding:5px 9px;border-radius:11px 11px 11px 3px;background:#1d2030;align-self:flex-start}
+.pv .b.me{align-self:flex-end;border-radius:11px 11px 3px 11px;background:var(--red);color:#fff}
+.pv .b small{display:block;font:9.5px var(--m);opacity:.6;margin-top:2px}
+.pv .wv{display:flex;align-items:center;gap:2px;height:16px}.pv .wv i{width:2px;border-radius:2px;background:#fff;animation:wv 1s ease-in-out infinite alternate}
+@keyframes wv{from{height:20%}to{height:100%}}
+.pv .row2{display:flex;gap:5px;flex-wrap:wrap}.pv .tag{font:9.5px var(--m);padding:2px 6px;border-radius:99px;border:1px solid rgba(236,234,227,.25)}
+.pv .tag.y{background:#7dffa8;color:#0c0e18;border-color:transparent}.pv .tag.n{background:#ff6b6b;color:#0c0e18;border-color:transparent}
+.pv .fl{display:flex;align-items:center;gap:4px;font:9.5px var(--m)}.pv .fl b{font-weight:400;padding:4px 6px;border:1px solid rgba(236,234,227,.3);border-radius:5px;white-space:nowrap}.pv .fl b.a{background:var(--red);border-color:var(--red)}.pv .fl em{flex:1;height:1px;background:linear-gradient(90deg,rgba(236,234,227,.5) 50%,transparent 0) 0 0/6px 1px;min-width:6px}
+.pv table{width:100%;border-collapse:collapse;font:9.5px var(--m)}.pv td{padding:3px 4px;border-bottom:1px solid rgba(236,234,227,.1)}.pv tr td:last-child{text-align:right;color:#7dffa8}
+.pv .br{background:var(--cream);color:var(--ink);border-radius:6px;flex:1;overflow:hidden;display:flex;flex-direction:column}
+.pv .br .ad{display:flex;gap:4px;align-items:center;padding:5px 7px;background:#d8d6ce;font:9px var(--m)}.pv .br .ad i{width:6px;height:6px;border-radius:50%;background:#0c0e1855}.pv .br .ad span{margin-left:6px;background:#eceae3;border-radius:4px;padding:1px 8px;flex:1}
+.pv .cal{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;font:9px var(--m);text-align:center}.pv .cal div{padding:3px 0;border-radius:4px;background:#1d2030}.pv .cal .ev{background:#7dffa8;color:#0c0e18}
+/* principles */
+.princ{background:var(--red);color:var(--cream);padding-block:clamp(90px,14vh,150px)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.pgrid div{border-top:1.5px solid var(--cream);padding-top:22px}
+.pgrid i{font:italic 400 72px/1 var(--s);opacity:.55;display:block}
+.pgrid h3{font:400 clamp(34px,3.3vw,52px)/1 var(--s);margin:16px 0 14px}
+.pgrid p{font-size:16px;opacity:.9;max-width:360px}
+/* index */
+.index{padding-block:clamp(90px,14vh,150px)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
+.cols h5{font:12px var(--m);text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:0 0 10px}
+.cols h5:not(:first-child){margin-top:42px}
+.row{display:flex;align-items:baseline;gap:10px;padding:9px 0;font:400 clamp(22px,2vw,30px)/1.2 var(--s);transition:padding .3s,color .3s}
+.row:after{content:'';order:1;flex:1;border-bottom:2px dotted rgba(12,14,24,.3);transform:translateY(-6px)}
+.row span{order:2;font:12px var(--m);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.row:hover{padding-left:12px;color:var(--red)}
+/* contact */
+.contact{background:var(--ink);color:var(--cream);min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(110px,16vh,170px) 34px;overflow:hidden}
+.contact h2{font:400 clamp(70px,13vw,230px)/.85 var(--s);letter-spacing:-.03em}
+.contact h2 em{color:var(--red)}
+.ct{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.ct a{border:1.5px solid var(--cream);border-radius:99px;padding:16px 28px;font-size:17px;transition:background .3s,color .3s}
+.ct a:hover{background:var(--red);border-color:var(--red)}
+.foot{display:flex;justify-content:space-between;font:12px var(--m);text-transform:uppercase;letter-spacing:.06em;opacity:.6;margin-top:60px;gap:20px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.c2{display:flex;gap:22px}
+.cv2{margin-top:14px}.cv2 a{background:var(--cream);color:var(--ink)}.cv2 a.tw{background:linear-gradient(100deg,#ff6a3d,#ff3d8b,#7a5cff,#2bb8ff);color:#fff;border-color:transparent}
+.fab{position:fixed;right:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,32px);z-index:60;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:99px;background:var(--ink);color:var(--cream);font:13px var(--m);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 14px 40px -12px rgba(12,14,24,.6);transform:translateY(220%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.fab.show{transform:none}.fab:hover{background:var(--red)}
+.fab i{width:26px;height:26px;border-radius:50%;background:conic-gradient(#ff6a3d,#ff3d8b,#7a5cff,#2bb8ff,#ff6a3d);animation:fspin 4s linear infinite}
+@keyframes fspin{to{transform:rotate(1turn)}}
+@media (max-width:900px){
+ .c2 a:first-child{display:none}
+ nav .c{display:none}
+ .hero .tr,.hero .note{display:none}
+ #brain{width:94vw;height:64vw;top:50%}
+ .stats{grid-template-columns:1fr 1fr}.stats div{padding:20px 12px 20px 0;border-right:0}
+ .job{grid-template-columns:1fr;gap:14px}
+ .w,.w.l{grid-column:span 12}
+ .pgrid,.cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mask>span{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="fab" id="fab" href="twin/"><i></i>Ask my AI twin</a>
+<div class="cur" id="cur"><span>view</span></div>
+<nav><b>V. Skrynnyk</b><div class="c"><a href="#premise">Premise</a><a href="#exp">Experience</a><a href="#works">Works</a><a href="#index">Index</a></div><div class="c2"><a href="twin/">Ask my AI twin ✦</a><a href="#contact">Contact ↗</a></div></nav>
+
+<header class="hero">
+  <canvas id="brain"></canvas>
+  <div class="tl"><h1><span class="mask"><span>Thinking,</span></span><span class="mask"><span style="transition-delay:.12s"><em>automated.</em></span></span></h1></div>
+  <div class="tr lbl">Business Analyst<br>&amp; AI Integrator<br>— Poland, 2026</div>
+  <div class="note"><span class="lbl">(A practice in applied reasoning)</span>I map how your business thinks — then teach machines to do the repetitive part.</div>
+  <div class="br"><div class="name"><span class="mask"><span style="transition-delay:.25s">Volodymyr</span></span><span class="mask"><span style="transition-delay:.37s"><em>Skrynnyk</em></span></span></div></div>
+</header>
+<div class="mq"><div><span>Business Analysis</span><i>✺</i><span>AI Agents</span><i>✺</i><span>n8n Workflows</span><i>✺</i><span>Telegram Bots</span><i>✺</i><span>Process Mapping</span><i>✺</i><span>Integrations</span><i>✺</i><span>Business Analysis</span><i>✺</i><span>AI Agents</span><i>✺</i><span>n8n Workflows</span><i>✺</i><span>Telegram Bots</span><i>✺</i><span>Process Mapping</span><i>✺</i><span>Integrations</span><i>✺</i></div></div>
+
+<section class="premise pad" id="premise">
+  <div class="head lbl"><h2>I. Premise</h2><span>About</span></div>
+  <p class="big rv">Every company runs on a quiet layer of thinking — decisions, hand-offs, copy-paste. I <em>listen</em>, map it, and find what a machine should do. Then I <em>build it</em>: agents, bots and workflows that give people their hours back.</p>
+  <div class="stats rv">
+    <div><b data-c="2">0</b><span>years as a Business Analyst</span></div>
+    <div><b data-c="10" data-s="+">0</b><span>AI projects shipped</span></div>
+    <div><b data-c="6">0</b><span>language models in daily use</span></div>
+    <div><b data-c="4">0</b><span>languages spoken</span></div>
+  </div>
+</section>
+
+<div class="ht ink" style="background-color:var(--cream)"></div>
+<section class="exp pad" id="exp">
+  <div class="head lbl"><h2>II. Experience</h2><span>2024 — now</span></div>
+  <div class="job rv">
+    <div class="rn">i.</div>
+    <div><h3>TimeWise</h3><div class="role">Business Analyst / AI Integration Specialist</div><div class="yr">2025 — present</div></div>
+    <ul><li>Turn stakeholder needs into BRDs, user stories, acceptance criteria and process flows.</li><li>Design AI / no-code workflows in n8n and OpenClaw — triggers, data, exception paths.</li><li>Built a YouTrack integration that automates analytics data export.</li><li>Build and test Telegram bots and AI agents: prompts, context, hand-offs.</li></ul>
+  </div>
+  <div class="job rv">
+    <div class="rn">ii.</div>
+    <div><h3>RocketUp</h3><div class="role">Business Analyst / AI Automation &amp; Integration</div><div class="yr">2024 — 2025</div></div>
+    <ul><li>Client discovery and process mapping across games, web and crypto.</li><li>AI-assisted websites, landing pages and working prototypes.</li><li>Integrations between bots, forms and services via APIs, webhooks, n8n.</li><li>Evaluated models and tools against real business cases.</li></ul>
+  </div>
+</section>
+
+<section class="works pad" id="works">
+  <div class="head lbl"><h2>III. Selected works</h2><span>Hover to preview</span></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="ht up" style="background-color:var(--cream)"></div>
+<section class="princ pad">
+  <div class="head lbl"><h2>IV. Principles</h2><span>How I work</span></div>
+  <div class="pgrid">
+    <div class="rv"><i>i.</i><h3>Map before you build.</h3><p>A clear BPMN map and written requirements save weeks. Nothing gets automated before it's understood.</p></div>
+    <div class="rv" style="transition-delay:.1s"><i>ii.</i><h3>Automate the task, not the human.</h3><p>Machines take the repetitive part. People keep the judgement, the context and the relationships.</p></div>
+    <div class="rv" style="transition-delay:.2s"><i>iii.</i><h3>Measure, then trust.</h3><p>Every workflow ships with tests, logs and exception paths — so you know it works when nobody's watching.</p></div>
+  </div>
+</section>
+
+<section class="index pad" id="index">
+  <div class="head lbl"><h2>V. Index</h2><span>Tools &amp; languages</span></div>
+  <div class="cols rv">
+    <div>
+      <h5>Automation &amp; integration</h5>
+      <div class="row">n8n<span>daily</span></div><div class="row">OpenClaw<span>daily</span></div><div class="row">Telegram Bot API<span>bots</span></div><div class="row">REST APIs &amp; Webhooks<span>glue</span></div><div class="row">Zapier<span>familiar</span></div>
+      <h5>Language models</h5>
+      <div class="row">Claude · ChatGPT · Gemini<span>daily</span></div><div class="row">DeepSeek · Codex · Hermes<span>by task</span></div>
+    </div>
+    <div>
+      <h5>Analysis</h5>
+      <div class="row">BRD &amp; User Stories<span>core</span></div><div class="row">BPMN / UML<span>core</span></div><div class="row">SQL<span>validation</span></div><div class="row">UAT · Agile / Scrum<span>delivery</span></div><div class="row">YouTrack<span>integrated</span></div>
+      <h5>Languages</h5>
+      <div class="row">Ukrainian<span>native</span></div><div class="row">Russian<span>C2</span></div><div class="row">English<span>B2+ / C1</span></div><div class="row">Polish<span>learning</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact pad" id="contact">
+  <div>
+    <div class="head lbl" style="border-color:rgba(236,234,227,.4)"><h2>VI. Correspondence</h2><span>Reply within a day</span></div>
+    <h2 class="rv">Let's reason<br><em>together.</em></h2>
+    <div class="ct rv"><a href="https://t.me/v_taviss" target="_blank" rel="noopener">Telegram — @v_taviss ↗</a><a href="mailto:vtavisss@gmail.com">vtavisss@gmail.com</a></div>
+    <div class="ct cv2 rv"><a href="files/Volodymyr_Skrynnyk_CV_AI_Integration.pdf" target="_blank" rel="noopener">↓ CV · AI Integration (PDF)</a><a href="files/Volodymyr_Skrynnyk_CV_BA.pdf" target="_blank" rel="noopener">↓ CV · Business Analyst (PDF)</a><a class="tw" href="twin/">Ask my AI twin ✦</a></div>
+  </div>
+  <div class="foot"><span>© 2026 Volodymyr Skrynnyk</span><span>University of Łódź</span><span>Made with reason &amp; n8n</span></div>
+</section>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cur=document.getElementById('cur');let MX=innerWidth*.7,MY=innerHeight*.3;
+addEventListener('pointermove',e=>{MX=e.clientX;MY=e.clientY;cur.style.transform=`translate(${MX}px,${MY}px)`});
+
+requestAnimationFrame(()=>document.body.classList.add('ready'));
+
+/* ---------- halftone renderer ---------- */
+function halftone(ctx,W,H,cell,fn,color){ctx.clearRect(0,0,W,H);ctx.fillStyle=color;ctx.beginPath();
+  for(let y=cell/2;y<H;y+=cell)for(let x=cell/2;x<W;x+=cell){const b=fn(x/W,y/H);if(b<=.03)continue;const r=Math.min(1,b)*cell*.56;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.2832)}ctx.fill()}
+
+/* ---------- hero: embossed "VS" monogram in halftone, light follows cursor ---------- */
+const bc=document.getElementById('brain'),bx=bc.getContext('2d');let BW,BH,vis=true,scrollK=0,G=null;
+function bsize(){const r=Math.min(devicePixelRatio,2);BW=bc.clientWidth;BH=bc.clientHeight;bc.width=BW*r;bc.height=BH*r;bx.setTransform(r,0,0,r,0,0);build()}
+function build(){if(!BW)return;const cell=Math.max(7,Math.min(BW,BH*1.6)/96),cols=Math.ceil(BW/cell),rows=Math.ceil(BH/cell);
+  const o=document.createElement('canvas');o.width=cols;o.height=rows;const c=o.getContext('2d');
+  const draw=bl=>{c.clearRect(0,0,cols,rows);c.filter=bl?`blur(${bl}px)`:'none';c.fillStyle='#fff';c.textAlign='center';c.textBaseline='alphabetic';
+    let fs=rows*1.05;c.font=`italic 400 ${fs}px "Instrument Serif"`;const w=c.measureText('VS').width;if(w>cols*.92){fs*=cols*.92/w;c.font=`italic 400 ${fs}px "Instrument Serif"`}
+    c.fillText('VS',cols/2,rows/2+fs*.33);return c.getImageData(0,0,cols,rows).data};
+  const hard=draw(0),soft=draw(Math.max(1.2,rows/38));const m=new Float32Array(cols*rows),h=new Float32Array(cols*rows);
+  for(let i=0;i<cols*rows;i++){m[i]=hard[i*4+3]/255;h[i]=soft[i*4+3]/255}
+  G={cell,cols,rows,m,h}}
+document.fonts&&document.fonts.ready.then(build);
+new ResizeObserver(bsize).observe(bc);new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(bc);
+addEventListener('scroll',()=>scrollK=Math.min(1,scrollY/innerHeight),{passive:true});
+let lx=.3,ly=-.4,px=-9,py=-9;
+function brain(t){
+  requestAnimationFrame(brain);if(!vis||!G)return;
+  const r=bc.getBoundingClientRect(),tx=(MX-r.left)/r.width,ty=(MY-r.top)/r.height;
+  lx+=((tx-.5)*2.4-lx)*.07;ly+=((ty-.5)*2.4-ly)*.07;px+=(tx-px)*.12;py+=(ty-py)*.12;
+  let L=[lx,ly,.75];const ll=Math.hypot(...L);L=L.map(v=>v/ll);
+  const {cell,cols,rows,m,h}=G,T=RM?0:t*.0012,k=6,asp=BW/BH;
+  bx.clearRect(0,0,BW,BH);bx.fillStyle='#eceae3';bx.beginPath();
+  for(let j=1;j<rows-1;j++)for(let i=1;i<cols-1;i++){const q=j*cols+i,u=(i+.5)/cols,v=(j+.5)/rows;
+    const dm=Math.hypot((u-px)*asp,v-py),spot=Math.exp(-dm*dm*28);
+    let b;
+    if(m[q]>.35){const gx=(h[q+1]-h[q-1])*k,gy=(h[q+cols]-h[q-cols])*k;const nl=Math.hypot(gx,gy,1);
+      const d=Math.max(0,(-gx*L[0]-gy*L[1]+L[2])/nl);
+      const wave=.12*Math.sin(u*9+v*4-T-scrollK*6);
+      b=.2+d*.85+wave+spot*.35;}
+    else{b=spot*.42+(h[q]>.05?h[q]*.35:0)+.05*Math.sin(u*40+T*1.5)*Math.sin(v*30-T)}
+    if(b<=.05)continue;const rr=Math.min(1,b)*cell*.54,x=i*cell+cell/2,y=j*cell+cell/2;bx.moveTo(x+rr,y);bx.arc(x,y,rr,0,6.2832)}
+  bx.fill();
+}
+requestAnimationFrame(brain);
+
+/* ---------- works with halftone covers ---------- */
+const W=[['Crypto Council','Five AI models debate a market call; a judge model decides.','multi-agent · LLM','l',(u,v,t)=>{let b=0;for(let i=0;i<7;i++){const a=i/7*6.283+t*.3,cx=.5+Math.cos(a)*.3,cy=.5+Math.sin(a)*.32;b=Math.max(b,1-Math.hypot((u-cx)*1.6,v-cy)*7)}return Math.max(b,1-Math.hypot((u-.5)*1.6,v-.5)*5)}],
+['Voice → Calendar','Say a sentence; an event lands in your calendar.','whisper · bot','',(u,v,t)=>1-Math.abs((v-.5)*5-Math.sin(u*14-t*2)*Math.sin(u*3.1)*1.4)*1.1],
+['AI Personal Trainer','Telegram coach: plans, reminders, check-ins.','telegram · LLM','',(u,v,t)=>{const p=(u*3+t*.4)%1;const y=p>.4&&p<.6?Math.sin((p-.4)*31)*.35:0;return 1-Math.abs(v-.5+y)*9}],
+['YouTrack Export','Automated data extraction for analytics.','n8n · API','',(u,v,t)=>{const c=Math.floor(u*8),h=(Math.sin(c*1.7+t)*.3+.55);return v>1-h&&(u*8%1)<.7?1:.08}],
+['Events Digest','Local events collected into a daily digest.','scraping · bot','',(u,v,t)=>Math.sin(Math.hypot(u-.5,(v-.5)*.75)*30-t*3)*.5+.4],
+['ETravel — 3D Globe','Travel platform on an interactive globe.','web · 3D','l',(u,v,t)=>{const x=(u-.5)*1.7*2,y=(v-.5)*2.1;const r=x*x+y*y;if(r>1)return 0;const z=Math.sqrt(1-r),lon=Math.atan2(x,z)+t*.5;return (Math.sin(lon*6)*Math.sin(Math.asin(y)*7)>.1?.95:.3)*(.4+z*.6)}],
+['Water Utility Website','Public site + admin panel for a municipality.','web · CMS','',(u,v,t)=>{const r=Math.hypot(u-.5,(v-.55)*.75);return Math.sin(r*40-t*3)*.4+.5-r*1.2}],
+['AI Marketing Agent','Writes & schedules posts automatically.','n8n · LLM','',(u,v,t)=>{const a=Math.atan2(v-.5,(u-.5)*1.33),r=Math.hypot(u-.5,(v-.5)*.75);return (Math.sin(a*8+t*2)*.5+.5)*(1-r*2.2)+(r<.06?1:0)}]];
+const WV='<span class="wv">'+Array.from({length:22},(_,i)=>`<i style="animation-delay:-${(i*.13)%1}s"></i>`).join('')+'</span>';
+const PV=[
+`<div class="tb"><i>◆</i>Crypto Council · 09:00<u>● live</u></div>
+<div class="s b" style="--d:0">Round 1 — 5 analysts, independent views<small>Claude · ChatGPT · Gemini · DeepSeek · Llama</small></div>
+<div class="s row2" style="--d:1"><span class="tag y">Claude: long</span><span class="tag y">Gemini: long</span><span class="tag n">DeepSeek: wait</span><span class="tag y">GPT: long</span><span class="tag">Llama: neutral</span></div>
+<div class="s b" style="--d:2">Round 2 — debate: they read each other &amp; revise<small>2 opinions changed</small></div>
+<div class="s b" style="--d:3"><b>⚖ Judge:</b> swing plan · entry / stop / 2 targets · horizon 5–10 d. Plus a “don't touch” list.<small>sent to Telegram · 2× a day · $0 stack</small></div>`,
+`<div class="tb"><i>🎙</i>Voice → Calendar<u>● bot</u></div>
+<div class="s b me" style="--d:0">${WV}<small>0:04 · voice</small></div>
+<div class="s b" style="--d:1">📝 “Dentist on Thursday at five, one hour”<small>whisper · local</small></div>
+<div class="s b" style="--d:2">✅ Added: <b>Dentist</b> · Thu 17:00–18:00</div>
+<div class="s cal" style="--d:3"><div>Mon</div><div>Tue</div><div>Wed</div><div class="ev">Thu 17</div><div>Fri</div></div>`,
+`<div class="tb"><i>💪</i>AI Trainer<u>● bot</u></div>
+<div class="s b me" style="--d:0">📷 photo of lunch 🥗</div>
+<div class="s b" style="--d:1">≈ 540 kcal · P 34 · C 52 · F 19<small>vision model</small></div>
+<div class="s b" style="--d:2">Today: <b>Push day</b> — 4 exercises, 45 min</div>
+<div class="s b" style="--d:3">⏰ 19:00 — time to train. Ready?</div>`,
+`<div class="tb"><i>⇄</i>YouTrack → Sheets<u>✓ success</u></div>
+<div class="s fl" style="--d:0"><b>⏱ Cron</b><em></em><b>YouTrack API</b><em></em><b class="a">Transform</b><em></em><b>Sheets</b></div>
+<div class="s" style="--d:1"><table><tr><td>TW-412 · Import fix</td><td>Done</td></tr><tr><td>TW-415 · Mail routing</td><td>Review</td></tr><tr><td>TW-418 · OCR invoices</td><td>Done</td></tr></table></div>
+<div class="s b" style="--d:2">214 issues exported · 0 manual work<small>every morning</small></div>`,
+`<div class="tb"><i>📅</i>Events digest<u>08:00</u></div>
+<div class="s b" style="--d:0"><b>This weekend in the city</b><small>collected from 12 sources</small></div>
+<div class="s b" style="--d:1">🎷 Jazz in the courtyard · Fri 20:00</div>
+<div class="s b" style="--d:2">🏃 Park run 5K · Sat 09:00</div>
+<div class="s b" style="--d:3">🎨 Design market · Sun 12:00<small>duplicates removed · auto-sorted</small></div>`,
+`<div class="s br" style="--d:0"><div class="ad"><i></i><i></i><i></i><span>etravel · explore</span></div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:10px 14px;gap:12px">
+<div><div style="font:400 24px/1 var(--s)">Where to <em>next?</em></div><div style="margin:8px 0;padding:5px 8px;border:1px solid #0c0e1833;border-radius:99px;font:9.5px var(--m)">🔍 Lisbon, 7 days</div><div class="row2"><span class="tag" style="border-color:#0c0e1833">✈ flights</span><span class="tag" style="border-color:#0c0e1833">🏨 stays</span></div></div>
+<div style="aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b78ff,#2b3bf5 45%,#0c0e18);position:relative;box-shadow:0 10px 30px #2b3bf555">
+<i style="position:absolute;left:30%;top:38%;width:8px;height:8px;border-radius:50%;background:#7dffa8;box-shadow:0 0 0 4px #7dffa855"></i><i style="position:absolute;left:62%;top:55%;width:6px;height:6px;border-radius:50%;background:#fff"></i><i style="position:absolute;left:48%;top:25%;width:6px;height:6px;border-radius:50%;background:#fff"></i></div></div></div>`,
+`<div class="s br" style="--d:0"><div class="ad"><i></i><i></i><i></i><span>vodokanal · gov</span></div>
+<div style="padding:8px 10px;display:flex;flex-direction:column;gap:6px;flex:1">
+<div style="background:#2b3bf5;color:#fff;border-radius:5px;padding:8px 10px;font:400 16px/1.05 var(--s)">Water supply notices<br><span style="font:9px var(--m);opacity:.8">2 planned outages this week</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;font:9px var(--m);text-align:center"><div style="border:1px solid #0c0e1826;border-radius:5px;padding:6px 0">💳 Pay bill</div><div style="border:1px solid #0c0e1826;border-radius:5px;padding:6px 0">🚰 Report</div><div style="border:1px solid #0c0e1826;border-radius:5px;padding:6px 0">📊 Meter</div></div></div></div>
+<div class="s b" style="--d:1;max-width:100%">🔐 Admin panel: staff publish news &amp; outages themselves</div>`,
+`<div class="tb"><i>✎</i>Marketing agent<u>● running</u></div>
+<div class="s fl" style="--d:0"><b>Brief</b><em></em><b class="a">LLM writer</b><em></em><b>Image</b><em></em><b>Schedule</b></div>
+<div class="s b" style="--d:1;max-width:100%">“5 signs your team needs automation 👇”<small>draft · tone: friendly · 3 hashtags</small></div>
+<div class="s row2" style="--d:2"><span class="tag y">Tue 10:00</span><span class="tag y">Thu 10:00</span><span class="tag">Sat 12:00</span></div>
+<div class="s b" style="--d:3">✓ 3 posts queued for the week</div>`];
+const grid=document.getElementById('grid'),covers=[];
+W.forEach((w,i)=>{const el=document.createElement('article');el.className='w rv'+(w[3]?' l':'');el.innerHTML=`<div class="cv"><canvas></canvas><div class="pv">${PV[i]}</div></div><div class="bd"><h4>${w[0]}</h4><p>${w[1]}</p><span class="t">${w[2]}</span></div>`;grid.appendChild(el);
+  const c=el.querySelector('canvas'),x=c.getContext('2d');const o={c,x,f:w[4],hot:false,t:i};covers.push(o);
+  el.addEventListener('pointerenter',()=>o.hot=true);el.addEventListener('pointerleave',()=>o.hot=false)});
+function drawCover(o){const r=Math.min(devicePixelRatio,2),w=o.c.clientWidth,h=o.c.clientHeight;if(o.c.width!==w*r){o.c.width=w*r;o.c.height=h*r;o.x.setTransform(r,0,0,r,0,0)}halftone(o.x,w,h,Math.max(7,w/42),(u,v)=>o.f(u,v,o.t),'#2b3bf5')}
+new ResizeObserver(()=>covers.forEach(drawCover)).observe(grid);
+(function anim(t){requestAnimationFrame(anim);covers.forEach(o=>{if(o.hot&&!RM){o.t+=.03;drawCover(o)}})})();
+
+const fab=document.getElementById('fab');addEventListener('scroll',()=>fab.classList.toggle('show',scrollY>innerHeight*.8&&scrollY<document.body.scrollHeight-innerHeight*1.6),{passive:true});
+if(matchMedia('(hover:none)').matches){const po=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting);const o=covers[[...grid.children].indexOf(e.target)];if(o)o.hot=e.isIntersecting}),{rootMargin:'-35% 0px -35% 0px'});[...grid.children].forEach(c=>po.observe(c))}
+/* ---------- reveals & counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+ t.querySelectorAll('[data-c]').forEach(b=>{const n=+b.dataset.c,s=performance.now();(function f(now){const k=Math.min(1,(now-s)/1500);b.textContent=Math.round(n*(1-(1-k)**3))+(k===1?b.dataset.s||'':'');if(k<1)requestAnimationFrame(f)})(s)});io.unobserve(t)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
