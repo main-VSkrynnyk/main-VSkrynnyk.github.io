@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="Ask Volodymyr's AI twin"><meta property="og:description" content="Don't read my CV — just ask. Business Analyst & AI Integrator."><meta property="og:image" content="https://invo0ker.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ask Volodymyr's AI twin"><meta property="og:description" content="Don't read my CV — just ask. Business Analyst & AI Integrator."><meta property="og:image" content="https://main-vskrynnyk.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
 <title>Ask Volodymyr — AI twin of a Business Analyst & AI Integrator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@ button,input{font:inherit;color:inherit}
 .aura i:nth-child(3){width:50vw;height:50vw;left:30%;top:38%;background:radial-gradient(closest-side,var(--a3),transparent);animation-duration:31s;animation-delay:-11s}
 .aura i:nth-child(4){width:34vw;height:34vw;left:58%;top:50%;background:radial-gradient(closest-side,var(--a4),transparent);animation-duration:25s;animation-delay:-3s}
 @keyframes drift{to{transform:translate(8vw,-6vh) scale(1.15)}}
-body.chat .aura{opacity:.22}
+body.chat .aura{opacity:.22;transition-duration:.4s}
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 /* top bar */
 .bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,32px);font:300 11px var(--m);letter-spacing:.04em;text-transform:uppercase}
@@ -233,6 +233,7 @@ document.querySelectorAll('[data-c]').forEach(f=>f.addEventListener('submit',e=>
 // typewriter placeholder on landing
 const ph=['What have you built with AI?','Where have you worked?','Why should I hire you?','Do you know n8n?'];let pi=0;const inp=document.querySelector('.land input');
 (async function cyc(){if(RM)return;while(!document.body.classList.contains('chat')){const s=ph[pi++%ph.length];for(let i=0;i<=s.length;i++){inp.placeholder=s.slice(0,i)+'▍';await sleep(45)}await sleep(1600);for(let i=s.length;i>=0;i--){inp.placeholder=s.slice(0,i)+'▍';await sleep(18)}}})();
+const QK=new URLSearchParams(location.search).get('k');if(QK&&CH[QK])setTimeout(()=>ask(CH[QK],QK),350);
 </script>
 </body>
 </html>
